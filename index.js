@@ -1,6 +1,6 @@
 "use strict";
 
-const VERSION = "1.1.0";
+const VERSION = "1.2.0";
 const API = "https://api.mathcelebrity.com";
 
 /** Thrown when the API refuses a call. `status` is the HTTP status, `body` the decoded reply, `retryAfter` the seconds to wait after a 429. */
@@ -50,7 +50,8 @@ class MathCelebrityAPI {
 
   /** math:solve */
   solve(problem) { return this.request("solve", { problem }); }
-  random() { return this.request("random"); }
+  /** math:solve. One practice problem. All filters are optional: { topic, grade, difficulty, standard } */
+  random(filters = {}) { return this.request("random", filters); }
   /** math:solve. Plain-text answer and steps. */
   solution(problem) { return this.request("v1/solutions", { problem }); }
   /** quiz:generate. One random quiz question. */
