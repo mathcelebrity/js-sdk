@@ -1,5 +1,7 @@
 # MathCelebrity JavaScript SDK
 
+Solve math problems with step-by-step solutions, and generate quizzes and practice problems, from Node.js. This is the official client for the [MathCelebrity math solver API](https://github.com/mathcelebrity/api).
+
 [API documentation](https://www.mathcelebrity.com/apidocs.php) · [API release notes](https://api.mathcelebrity.com/release-notes.php)
 
 Needs Node.js 20 or newer. It has no other dependencies.
@@ -78,3 +80,11 @@ A complete small app is in [example-oauth.js](example-oauth.js).
 A refused call throws `MathCelebrityError` with `status`, `code`, `body` and, after a 429, `retryAfter` in seconds.
 
 Some older endpoints answer a missing or unreadable problem with HTTP 200 and an `error_code` in the reply, so check for that too.
+
+## More
+
+There are also SDKs for [Python](https://github.com/mathcelebrity/python-sdk) and [PHP](https://github.com/mathcelebrity/php-sdk). AI assistants can connect to the [MCP server](https://github.com/mathcelebrity/api#mcp-server-for-ai-assistants).
+
+## License
+
+[MIT](LICENSE)

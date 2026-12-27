@@ -1,7 +1,8 @@
 {
   "name": "mathcelebrity-sdk",
   "version": "1.2.0",
-  "description": "Official MathCelebrity JavaScript SDK",
+  "description": "Official MathCelebrity SDK for Node.js: solve math problems with step-by-step solutions and generate quizzes",
+  "keywords": ["math", "math-solver", "math-api", "step-by-step", "algebra", "calculus", "statistics", "quiz-generator", "education", "edtech", "mathcelebrity"],
   "main": "index.js",
   "files": ["index.js", "example.js", "example-oauth.js"],
   "engines": { "node": ">=20" },
@@ -10,5 +11,6 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/mathcelebrity/js-sdk.git"
-  }
+  },
+  "bugs": "https://github.com/mathcelebrity/js-sdk/issues"
 }
