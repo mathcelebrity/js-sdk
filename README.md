@@ -85,6 +85,10 @@ Some older endpoints answer a missing or unreadable problem with HTTP 200 and an
 
 There are also SDKs for [Python](https://github.com/mathcelebrity/python-sdk) and [PHP](https://github.com/mathcelebrity/php-sdk). AI assistants can connect to the [MCP server](https://github.com/mathcelebrity/api#mcp-server-for-ai-assistants).
 
+## How to cite
+
+Use the details in [CITATION.cff](CITATION.cff), or "Cite this repository" in the About box on GitHub. There is no tagged release yet, so give the commit that you used.
+
 ## License
 
 [MIT](LICENSE)
