@@ -9,7 +9,7 @@ Needs Node.js 20 or newer. It has no other dependencies.
 ## Install
 
 ```bash
-npm install github:mathcelebrity/js-sdk
+npm install mathcelebrity-sdk
 ```
 
 ## Use it with an API key

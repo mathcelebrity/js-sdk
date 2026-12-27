@@ -1,0 +1,46 @@
+name: Publish to npm
+
+# Runs when a GitHub release is published. The tag must match the version in package.json, such as v1.2.0.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: npm
+      url: https://www.npmjs.com/package/mathcelebrity-sdk
+    permissions:
+      contents: read
+      id-token: write # lets npm verify this workflow, so no password or token is stored
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          registry-url: https://registry.npmjs.org
+      - name: Check that the tag matches the package version
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          if [ "$TAG" != "v$version" ]; then
+            echo "::error::The release tag is $TAG but package.json says $version. Expected v$version."
+            exit 1
+          fi
+      - name: Check that the packed package loads
+        run: |
+          mkdir "$RUNNER_TEMP/check"
+          npm pack --pack-destination "$RUNNER_TEMP/check"
+          cd "$RUNNER_TEMP/check"
+          npm init -y > /dev/null
+          npm install ./mathcelebrity-sdk-*.tgz
+          node -e "const A = require('mathcelebrity-sdk'); if (typeof A !== 'function' || typeof A.MathCelebrityOAuth !== 'function') process.exit(1)"
+      - run: npm publish
