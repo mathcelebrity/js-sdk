@@ -1,6 +1,6 @@
 "use strict";
 
-const VERSION = "1.2.0";
+const VERSION = "1.3.0";
 const API = "https://api.mathcelebrity.com";
 
 /** Thrown when the API refuses a call. `status` is the HTTP status, `body` the decoded reply, `retryAfter` the seconds to wait after a 429. */
