@@ -21,6 +21,12 @@ const api = new MathCelebrityAPI("YOUR_API_KEY");
 const result = await api.solve("2x + 5 = 15");
 ```
 
+It has TypeScript types built in, so there is no `@types` package to install. In TypeScript or an ES module, import it like this:
+
+```ts
+import { MathCelebrityAPI } from "mathcelebrity-sdk";
+```
+
 | Permission | Methods |
 |---|---|
 | `math:solve` | `solve(problem)`, `solution(problem)`, `random(filters)` |
@@ -87,7 +93,7 @@ There are also SDKs for [Python](https://github.com/mathcelebrity/python-sdk) an
 
 ## How to cite
 
-Use the details in [CITATION.cff](CITATION.cff), or "Cite this repository" in the About box on GitHub. Give the version that you used, such as v1.2.0.
+Use the details in [CITATION.cff](CITATION.cff), or "Cite this repository" in the About box on GitHub. Give the version that you used, such as v1.3.0.
 
 ## License
 
